@@ -18,11 +18,6 @@ const CourseFilter = () => {
 
   const [categories, setCategories] = useState<string[]>([]);
 
-  const {
-    accessToken,
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
 
   const {
     currentListConfig,
@@ -36,7 +31,6 @@ const CourseFilter = () => {
   const {
     isLoading,
   } = useGetCourseList({
-    accessToken,
     ...currentListConfig,
   });
 

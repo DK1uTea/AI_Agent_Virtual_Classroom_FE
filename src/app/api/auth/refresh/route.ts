@@ -22,7 +22,6 @@ export const POST = async () => {
   }
 
   const req = {
-    accessToken,
     refreshToken
   };
 

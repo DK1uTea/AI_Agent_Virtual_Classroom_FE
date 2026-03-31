@@ -6,7 +6,6 @@ import { toast } from "sonner";
 
 export const useGetQuizOfLesson = (
   req: {
-    accessToken: string,
     lessonId: string
   },
   onSuccessExtra?: (res: Quiz) => void,
@@ -17,7 +16,6 @@ export const useGetQuizOfLesson = (
     queryFn: async () => {
       try {
         const res = await lessonApis.getQuizOfLesson({
-          accessToken: req.accessToken,
           lessonId: req.lessonId
         });
         onSuccessExtra?.(res);
@@ -32,7 +30,7 @@ export const useGetQuizOfLesson = (
         }
       }
     },
-    enabled: !!req.accessToken && !!req.lessonId,
+    enabled: !!req.lessonId,
     refetchOnWindowFocus: false,
   })
 }
@@ -43,12 +41,10 @@ export const useSubmitQuizAnswers = (
 ) => {
   return useMutation({
     mutationFn: async (data: {
-      accessToken: string;
       lessonId: string;
       answers: Answer[];
     }) => {
       const res = await lessonApis.submitQuizAnswers({
-        accessToken: data.accessToken,
         lessonId: data.lessonId,
         answers: data.answers
       });
@@ -72,7 +68,6 @@ export const useSubmitQuizAnswers = (
 
 export const useGetQuizAttemptHistory = (
   req: {
-    accessToken: string,
     lessonId: string
   },
   onSuccessExtra?: (res: QuizResult[]) => void,
@@ -83,7 +78,6 @@ export const useGetQuizAttemptHistory = (
     queryFn: async () => {
       try {
         const res = await lessonApis.getQuizAttemptHistory({
-          accessToken: req.accessToken,
           lessonId: req.lessonId
         });
         onSuccessExtra?.(res);
@@ -98,7 +92,7 @@ export const useGetQuizAttemptHistory = (
         }
       }
     },
-    enabled: !!req.accessToken && !!req.lessonId,
+    enabled: !!req.lessonId,
     refetchOnWindowFocus: false,
   })
 }

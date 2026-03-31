@@ -65,11 +65,6 @@ const reasoningSteps = [
 
 const ChatTab = () => {
 
-  const {
-    accessToken,
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
 
   const {
     currentLesson
@@ -99,7 +94,6 @@ const ChatTab = () => {
   // const [model, setModel] = useState<string>(models[0].id)
 
   const chatQuery = useGetHistoryLessonChat({
-    accessToken: accessToken,
     lessonId: String(currentLesson?.id),
   })
 
@@ -133,7 +127,6 @@ const ChatTab = () => {
     setTimeout(() => {
       setStatus('streaming');
       const data: AIChatReq = {
-        accessToken: accessToken || '',
         lessonId: String(currentLesson?.id) || '',
         userMessage: text
       };

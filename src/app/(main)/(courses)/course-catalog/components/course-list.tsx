@@ -9,16 +9,10 @@ import CourseCard from "./course-card";
 import { useCourseStore } from "@/stores/course-store";
 import { useShallow } from "zustand/shallow";
 import { useGetCourseList } from "@/hooks/useGetCourseList";
-import { useAuthStore } from "@/stores/auth-store";
 import { useGetMyCourse } from "@/hooks/useGetMyCourse";
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 
 const CourseList = () => {
-  const {
-    accessToken
-  } = useAuthStore((useShallow((state) => ({
-    accessToken: state.accessToken,
-  }))));
 
   const {
     courseList,
@@ -44,16 +38,13 @@ const CourseList = () => {
     data: courseListData,
     isLoading: isCourseListLoading,
   } = useGetCourseList({
-    accessToken,
     ...currentListConfig,
   });
 
   const {
     data: myCoursesData,
     isLoading: isMyCourseLoading,
-  } = useGetMyCourse({
-    accessToken,
-  });
+  } = useGetMyCourse();
 
 
   useEffect(() => {

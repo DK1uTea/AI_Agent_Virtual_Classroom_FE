@@ -22,11 +22,6 @@ type ResultQuizProps = {
 
 const ResultQuiz = ({ quizTitle, quizResult, questions, onRetry }: ResultQuizProps) => {
 
-  const {
-    accessToken
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
 
   const {
     currentLesson,
@@ -42,7 +37,6 @@ const ResultQuiz = ({ quizTitle, quizResult, questions, onRetry }: ResultQuizPro
 
   const getAIAnalyzeQuery = useAIAnalyze(
     {
-      accessToken: accessToken,
       lessonId: String(currentLesson?.id)
     },
     (res) => {

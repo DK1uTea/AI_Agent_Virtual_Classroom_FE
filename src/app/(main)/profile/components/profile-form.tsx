@@ -25,11 +25,6 @@ type ProfileFormProps = {
 
 const ProfileForm = ({ user }: ProfileFormProps) => {
   const [isEditing, setIsEditing] = useState<boolean>(false);
-  const {
-    accessToken,
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
   const router = useRouter();
 
   const {
@@ -53,7 +48,6 @@ const ProfileForm = ({ user }: ProfileFormProps) => {
 
   const updateUserMutation = useMutation({
     mutationFn: (data: {
-      accessToken: string;
       data: UpdateUserType;
     }) => userApis.updateUserProfile(data),
     onSuccess: (res) => {
@@ -77,7 +71,6 @@ const ProfileForm = ({ user }: ProfileFormProps) => {
 
   const handleSave = handleSubmit((data: UpdateUserType) => {
     updateUserMutation.mutate({
-      accessToken: accessToken,
       data: data,
     });
   });

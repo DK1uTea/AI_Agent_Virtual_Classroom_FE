@@ -84,11 +84,6 @@ const LayoutFlow = ({ isLayout }: { isLayout: boolean }) => {
     return theme === "system" ? systemTheme : theme;
   }, [theme, systemTheme]);
 
-  const {
-    accessToken,
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
 
   const {
     currentLesson,
@@ -124,7 +119,6 @@ const LayoutFlow = ({ isLayout }: { isLayout: boolean }) => {
 
   const mindMapQuery = useAIMindMap(
     {
-      accessToken: accessToken,
       lessonId: String(currentLesson?.id),
     },
   )

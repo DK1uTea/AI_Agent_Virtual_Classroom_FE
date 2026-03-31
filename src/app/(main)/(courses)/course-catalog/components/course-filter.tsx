@@ -16,11 +16,6 @@ import { useShallow } from "zustand/shallow";
 const CourseFilter = () => {
   const levels: CourseLevel[] = [CourseLevel.BASIC, CourseLevel.MEDIUM, CourseLevel.ADVANCED];
 
-  const {
-    accessToken,
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
 
   const {
     currentListConfig,
@@ -35,14 +30,11 @@ const CourseFilter = () => {
   const {
     isLoading: isGetAvailableCategoriesLoading,
     data: availableCategoriesData,
-  } = useGetAvailableCategories({
-    accessToken: accessToken
-  })
+  } = useGetAvailableCategories()
 
   const {
     isLoading: isGetCourseListLoading,
   } = useGetCourseList({
-    accessToken,
     ...currentListConfig,
   });
 

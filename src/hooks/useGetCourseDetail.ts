@@ -5,7 +5,6 @@ import { useQuery } from "@tanstack/react-query";
 
 export const useGetCourseDetail = (
   req: {
-    accessToken: string;
     courseId: string;
   },
   onSuccessExtra?: (courseDetail: Course) => void,
@@ -13,12 +12,11 @@ export const useGetCourseDetail = (
 ) => {
   return useQuery({
     queryKey: ['course-detail', req.courseId],
-    enabled: Boolean(req.accessToken) && Boolean(req.courseId),
+    enabled: Boolean(req.courseId),
     refetchOnWindowFocus: false,
     queryFn: async () => {
       try {
         const res = await courseApis.courseDetail({
-          accessToken: req.accessToken,
           id: req.courseId,
         });
         console.log('course detail res: ', res);

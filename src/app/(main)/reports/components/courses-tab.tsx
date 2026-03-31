@@ -13,15 +13,8 @@ import { CoursesTabSkeleton } from "./courses-tab-skeleton";
 
 const CoursesTab = () => {
 
-  const {
-    accessToken,
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })))
 
-  const reportCourseQuery = useGetReportCourse({
-    accessToken: accessToken,
-  })
+  const reportCourseQuery = useGetReportCourse()
 
   const [courseReportData, setCourseReportData] = useState<ReportCourseRes | null>(null);
 

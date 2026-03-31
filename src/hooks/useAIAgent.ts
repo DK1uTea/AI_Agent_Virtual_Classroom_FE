@@ -32,7 +32,6 @@ export const useAIChat = (
 
 export const useAIMindMap = (
   req: {
-    accessToken: string,
     lessonId: string
   },
   onSuccessExtra?: (res: AIMindMapRes) => void,
@@ -43,7 +42,6 @@ export const useAIMindMap = (
     queryFn: async () => {
       try {
         const res = await aiApis.AIMindMap({
-          accessToken: req.accessToken,
           lessonId: req.lessonId
         });
         onSuccessExtra?.(res);
@@ -59,14 +57,13 @@ export const useAIMindMap = (
         throw error;
       }
     },
-    enabled: !!req.accessToken && !!req.lessonId,
+    enabled: !!req.lessonId,
     refetchOnWindowFocus: false,
   })
 }
 
 export const useAIAnalyze = (
   req: {
-    accessToken: string,
     lessonId: string
   },
   onSuccessExtra?: (res: AIAnalyzeRes) => void,
@@ -77,7 +74,6 @@ export const useAIAnalyze = (
     queryFn: async () => {
       try {
         const res = await aiApis.AIAnalyze({
-          accessToken: req.accessToken,
           lessonId: req.lessonId
         });
         onSuccessExtra?.(res);

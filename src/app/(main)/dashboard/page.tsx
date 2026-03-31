@@ -15,20 +15,13 @@ import RecentLessonItemComponent from "./components/recent-lesson-item-component
 
 const Dashboard = () => {
 
-  const {
-    accessToken
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
 
   const [dashboardData, setDashboardData] = useState<DashboardRes | null>(null);
 
   const {
     data: DashboardData,
     isLoading: isDashboardLoading,
-  } = useGetDashboard({
-    accessToken: accessToken || '',
-  })
+  } = useGetDashboard()
 
   useEffect(() => {
     if (DashboardData) {

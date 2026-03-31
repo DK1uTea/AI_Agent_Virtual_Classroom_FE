@@ -21,11 +21,6 @@ const ActivityTab = () => {
     courseId: number | string;
   } | null>(null);
 
-  const {
-    accessToken,
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })))
 
   const [page, setPage] = useState<number>(1);
   const [limit, setLimit] = useState<number>(3);
@@ -41,7 +36,6 @@ const ActivityTab = () => {
   }[]>([]);
 
   const reportActivityQuery = useGetReportActivity({
-    accessToken: accessToken,
     page: page,
     limit: limit,
   })

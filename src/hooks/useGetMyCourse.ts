@@ -2,15 +2,13 @@ import { courseApis } from "@/apis/gateways/course-apis";
 import { getErrorJson, isHTTPError } from "@/lib/exception/http-error";
 import { useQuery } from "@tanstack/react-query";
 
-export const useGetMyCourse = (req: {
-  accessToken: string;
-}) => {
+export const useGetMyCourse = () => {
   return useQuery({
     queryKey: ['my-courses'],
-    enabled: Boolean(req.accessToken),
+    enabled: true,
     queryFn: async () => {
       try {
-        const res = await courseApis.myEnrolledCourses(req);
+        const res = await courseApis.myEnrolledCourses();
         return res;
       } catch (error) {
         console.error('Error fetching my courses: ', error);

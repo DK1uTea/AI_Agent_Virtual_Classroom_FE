@@ -11,7 +11,6 @@ export const POST = async (request: Request) => {
   try {
     const cookieStore = await cookies();
     const refreshToken = cookieStore.get('refreshToken')?.value;
-    const accessToken = cookieStore.get('accessToken')?.value;
     const data = await request.json();
     const forced = data.forced;
     if (forced) {
@@ -19,28 +18,36 @@ export const POST = async (request: Request) => {
         message: "Logout successful!"
       };
 
-      cookieStore.set('user', '', {
+      cookieStore.set({
+        name: 'user',
+        value: '',
         path: '/',
         httpOnly: true,
         sameSite: 'lax',
         maxAge: 0,
       })
 
-      cookieStore.set('accessToken', '', {
+      cookieStore.set({
+        name: 'accessToken',
+        value: '',
         path: '/',
         httpOnly: true,
         sameSite: 'lax',
         maxAge: 0,
       })
 
-      cookieStore.set('refreshToken', '', {
+      cookieStore.set({
+        name: 'refreshToken',
+        value: '',
         path: '/',
         httpOnly: true,
         sameSite: 'lax',
         maxAge: 0,
       })
 
-      cookieStore.set('logoutType', 'forced', {
+      cookieStore.set({
+        name: 'logoutType',
+        value: 'forced',
         path: '/',
         httpOnly: true,
         sameSite: 'lax',
@@ -53,32 +60,40 @@ export const POST = async (request: Request) => {
 
     } else {
       try {
-        await authApis.logout({ accessToken: accessToken || '', refreshToken: refreshToken || '' });
+        await authApis.logout({ refreshToken: refreshToken || '' });
         const successResponse = {
           message: "Logout successful!"
         };
-        cookieStore.set('user', '', {
+        cookieStore.set({
+          name: 'user',
+          value: '',
           path: '/',
           httpOnly: true,
           sameSite: 'lax',
           maxAge: 0,
         })
 
-        cookieStore.set('accessToken', '', {
+        cookieStore.set({
+          name: 'accessToken',
+          value: '',
           path: '/',
           httpOnly: true,
           sameSite: 'lax',
           maxAge: 0,
         })
 
-        cookieStore.set('refreshToken', '', {
+        cookieStore.set({
+          name: 'refreshToken',
+          value: '',
           path: '/',
           httpOnly: true,
           sameSite: 'lax',
           maxAge: 0,
         })
 
-        cookieStore.set('logoutType', 'normal', {
+        cookieStore.set({
+          name: 'logoutType',
+          value: 'normal',
           path: '/',
           httpOnly: true,
           sameSite: 'lax',

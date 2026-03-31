@@ -12,21 +12,13 @@ import { Badge } from "@/components/ui/badge";
 
 
 const Profile = async () => {
-  const cookieStore = await cookies();
-  const accessToken = cookieStore.get('accessToken')?.value || '';
-
-  console.log("accessToken in profile page: ", accessToken);
-
   const getUserProfile = async () => {
     try {
-      const res = await userApis.getUserProfile({
-        accessToken: accessToken
-      });
+      const res = await userApis.getUserProfile();
       console.log("res user profile: ", res);
       return res;
     } catch (error) {
       console.error('Error fetching user profile: ', error);
-
     }
   }
   const user = await getUserProfile();

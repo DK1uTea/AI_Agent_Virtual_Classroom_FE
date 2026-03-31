@@ -37,11 +37,6 @@ const MainComponent = () => {
 
   const router = useRouter();
 
-  const {
-    accessToken
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
 
   const {
     currentCourseId
@@ -151,16 +146,16 @@ const MainComponent = () => {
     const time = useVideoPlayerStore.getState().currentTime;
 
     // Only save if we have valid data and current time is greater than saved time
-    if (!currentLesson?.id || !time || time < 1 || !accessToken || time <= (currentLesson?.currentTime || 0)) {
+    // Only save if we have valid data and current time is greater than saved time
+    if (!currentLesson?.id || !time || time < 1 || time <= (currentLesson?.currentTime || 0)) {
       return;
     }
 
     saveVideoProgressMutation.mutate({
-      accessToken: accessToken,
       lessonId: String(currentLesson.id),
       currentTime: time,
     });
-  }, [currentLesson?.id, currentLesson?.currentTime, accessToken, saveVideoProgressMutation]);
+  }, [currentLesson?.id, currentLesson?.currentTime, saveVideoProgressMutation]);
 
   const handlePrevious = () => {
     saveProgress();
@@ -191,7 +186,6 @@ const MainComponent = () => {
 
   const getAIAnalyzeQuery = useAIAnalyze(
     {
-      accessToken: accessToken,
       lessonId: String(currentLesson?.id)
     },
     (res) => {
@@ -208,7 +202,7 @@ const MainComponent = () => {
     return () => {
       saveProgress();
     };
-  }, [currentLesson?.id, accessToken]);
+  }, [currentLesson?.id]);
 
   const hasMarkedCompletionRef = useRef(false);
 
@@ -224,11 +218,10 @@ const MainComponent = () => {
       hasMarkedCompletionRef.current = true;
 
       markLearnVideoCompletedMutation.mutate({
-        accessToken: accessToken,
         lessonId: String(currentLesson.id),
       });
     }
-  }, [currentTime, duration, currentLesson, accessToken, markLearnVideoCompletedMutation]);
+  }, [currentTime, duration, currentLesson, markLearnVideoCompletedMutation]);
 
   // Reset flag when lesson changes
   useEffect(() => {
@@ -237,8 +230,6 @@ const MainComponent = () => {
 
   // Periodic progress save while video is playing (every 2 minutes)
   useEffect(() => {
-    if (!accessToken) return;
-
     const interval = setInterval(() => {
       const time = useVideoPlayerStore.getState().currentTime;
       const lesson = useLessonStore.getState().currentLesson;
@@ -248,7 +239,6 @@ const MainComponent = () => {
       }
       // Call the mutation directly
       saveVideoProgressMutation.mutate({
-        accessToken: accessToken,
         lessonId: String(lesson.id),
         currentTime: time,
       });
@@ -257,7 +247,7 @@ const MainComponent = () => {
     return () => {
       clearInterval(interval);
     };
-  }, [accessToken]); // Only depend on accessToken
+  }, []); // Only depend on once
 
   useEffect(() => {
     if (currentLesson && !currentLesson.completed?.videoCompleted && currentLesson.currentTime && currentLesson.currentTime > 0) {

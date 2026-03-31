@@ -1,33 +1,25 @@
-import { kyInstance } from "@/config/ky";
-
-
+import { getApi } from "@/config/ky";
 import { ApiResult } from "../responses/api-res";
 import { User } from "@/types/user-types";
-import { headers } from "next/headers";
-import { get } from "http";
-import { getAuthHeaders } from "@/lib/utils";
-import { Update } from "next/dist/build/swc/types";
 import { UpdateUserType } from "@/schemaValidations/user.schema";
 
 class UserApis {
-  public async getUserProfile(req: {
-    accessToken: string;
-  }): Promise<User> {
+
+  public async getUserProfile(): Promise<User> {
+    const api = await getApi();
     const reqPath = 'api/v1/me';
-    const res = await kyInstance.get(
+    const res = await api.get(
       reqPath,
-      { headers: getAuthHeaders(req.accessToken) }
     ).json<ApiResult<User>>();
     return res.data;
   }
 
   public async updateUserProfile(req: {
-    accessToken: string;
     data: UpdateUserType;
   }): Promise<User> {
+    const api = await getApi();
     const reqPath = 'api/v1/me';
-    const res = await kyInstance.patch(reqPath, {
-      headers: getAuthHeaders(req.accessToken),
+    const res = await api.patch(reqPath, {
       json: req.data
     }).json<ApiResult<User>>();
     return res.data;

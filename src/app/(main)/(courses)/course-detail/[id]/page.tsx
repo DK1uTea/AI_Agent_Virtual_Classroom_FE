@@ -24,13 +24,9 @@ const CourseDetailPage = async ({ params }: CourseDetailPageProps) => {
 
   const { id: courseId } = await params;
 
-  const cookieStore = await cookies();
-  const accessToken = cookieStore.get('accessToken')?.value || '';
-
   const getCurrentCourse = async (courseId: string) => {
     try {
       const res = await courseApis.courseDetail({
-        accessToken,
         id: courseId,
       })
       console.log("res course detail: ", res);

@@ -20,11 +20,7 @@ type EnrollLessonButtonProps = {
 
 const EnrollLessonButton = ({ course }: EnrollLessonButtonProps) => {
 
-  const {
-    accessToken
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
+  // No longer need accessToken here
 
   const startLessonId = useMemo(() => {
     return course?.lessons?.[0]?.id || null;
@@ -34,7 +30,6 @@ const EnrollLessonButton = ({ course }: EnrollLessonButtonProps) => {
 
   const enrollCourseMutation = useMutation({
     mutationFn: async (req: {
-      accessToken: string;
       courseId: string;
     }) => {
       toast.loading('Enrolling in course...', {
@@ -69,7 +64,6 @@ const EnrollLessonButton = ({ course }: EnrollLessonButtonProps) => {
 
   const handleEnroll = () => {
     const req = {
-      accessToken,
       courseId: String(course.id),
     };
     enrollCourseMutation.mutate(req);

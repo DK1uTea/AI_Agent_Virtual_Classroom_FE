@@ -12,11 +12,6 @@ import { useAuthStore } from "@/stores/auth-store";
 import { useGetMyCourse } from "@/hooks/useGetMyCourse";
 
 const CourseList = () => {
-  const {
-    accessToken
-  } = useAuthStore((useShallow((state) => ({
-    accessToken: state.accessToken,
-  }))));
 
   const {
     myCourses,
@@ -29,9 +24,7 @@ const CourseList = () => {
   const {
     data: myCoursesData,
     isLoading: isMyCourseLoading,
-  } = useGetMyCourse({
-    accessToken,
-  });
+  } = useGetMyCourse();
 
   useEffect(() => {
     if (!isMyCourseLoading && myCoursesData) {

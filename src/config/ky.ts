@@ -1,4 +1,5 @@
 import { forcedSignOut, refreshToken } from "@/lib/utils"
+import { useAuthStore } from "@/stores/auth-store"
 import camelcaseKeys from "camelcase-keys"
 import ky from "ky"
 import envConfig from "./config"
@@ -48,6 +49,21 @@ const kyInstance = kyDefault.extend({
   }
 })
 
+const apiClientAuth = kyInstance.extend({
+  hooks: {
+    beforeRequest: [
+      (request) => {
+        const token = useAuthStore.getState().accessToken;
+        if (token) {
+          request.headers.set("Authorization", `Bearer ${token}`);
+        }
+      },
+    ],
+  },
+});
+
+const apiPublic = kyInstance;
+
 const kyLocalInstance = kyDefault.extend({
   prefixUrl: envConfig.NEXT_PUBLIC_BASE_URL,
   hooks: {
@@ -79,4 +95,12 @@ const kyLocalInstance = kyDefault.extend({
   }
 })
 
-export { kyInstance, kyLocalInstance }
+const getApi = async () => {
+  if (typeof window !== "undefined") {
+    return apiClientAuth;
+  }
+  const { createApiServerAuth } = await import("./ky-server");
+  return await createApiServerAuth();
+}
+
+export { kyInstance, kyLocalInstance, apiClientAuth, apiPublic, getApi }

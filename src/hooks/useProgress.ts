@@ -9,7 +9,6 @@ export const useMarkLearnVideoCompleted = (
   return useMutation({
     mutationKey: ['mark-learn-video-completed'],
     mutationFn: async (req: {
-      accessToken: string;
       lessonId: string;
     }) => {
       await lessonApis.markLearnVideoCompleted(req);
@@ -31,7 +30,6 @@ export const useMarkLearnLessonCompleted = (
   return useMutation({
     mutationKey: ['mark-learn-lesson-completed'],
     mutationFn: async (req: {
-      accessToken: string;
       lessonId: string;
     }) => {
       await lessonApis.markLearnLessonCompleted(req);
@@ -55,7 +53,6 @@ export const useSaveVideoProgress = (
   return useMutation({
     mutationKey: ['save-video-progress'],
     mutationFn: async (req: {
-      accessToken: string;
       lessonId: string;
       currentTime: number;
     }) => {

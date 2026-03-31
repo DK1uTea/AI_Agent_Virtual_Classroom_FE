@@ -33,14 +33,8 @@ type OverviewTabProps = {
 
 const OverviewTab = ({ timeRange }: OverviewTabProps) => {
 
-  const {
-    accessToken,
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })))
 
   const reportOverviewQuery = useGetReportOverview({
-    accessToken: accessToken,
     period: timeRange,
   })
 

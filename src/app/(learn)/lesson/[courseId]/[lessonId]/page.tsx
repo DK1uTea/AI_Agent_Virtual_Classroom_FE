@@ -26,11 +26,6 @@ type LessonPageProps = {
 const LessonPage = ({ params }: LessonPageProps) => {
   const { courseId, lessonId } = use(params);
 
-  const {
-    accessToken
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
 
   const {
     setCurrentCourseId,
@@ -58,7 +53,6 @@ const LessonPage = ({ params }: LessonPageProps) => {
     data: currentCourseData,
     isLoading: isLoadingCourseDetail,
   } = useGetCourseDetail({
-    accessToken: accessToken,
     courseId: courseId,
   })
 
@@ -67,7 +61,6 @@ const LessonPage = ({ params }: LessonPageProps) => {
     isLoading: isLoadingCurrentLesson,
   } = useGetCurrentLesson(
     {
-      accessToken: accessToken || '',
       lessonId,
     }
   );

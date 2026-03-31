@@ -2,11 +2,11 @@
 import { LoginReq, LogoutNextServerReq, RegisterReq } from "../requests/auth-req";
 import { AuthRes, RefreshRes } from "../responses/auth-res";
 import { ApiResult } from "../responses/api-res";
-import { kyInstance, kyLocalInstance } from "@/config/ky";
+import { kyInstance, kyLocalInstance, getApi } from "@/config/ky";
 import { User } from "@/types/user-types";
-import { getAuthHeaders } from "@/lib/utils";
 
 class AuthApis {
+
   public async register(req: RegisterReq): Promise<AuthRes> {
     const reqPath = `api/v1/auth/signup`;
     const res = await kyInstance.post<RegisterReq>(reqPath, {
@@ -24,12 +24,11 @@ class AuthApis {
   }
 
   public async refresh(req: {
-    accessToken: string;
     refreshToken: string;
   }): Promise<RefreshRes> {
+    const api = await getApi();
     const reqPath = `api/v1/auth/refresh`;
-    const res = await kyInstance.post(reqPath, {
-      headers: getAuthHeaders(req.accessToken),
+    const res = await api.post(reqPath, {
       json: {
         token: req.refreshToken
       }
@@ -44,12 +43,11 @@ class AuthApis {
   }
 
   public async logout(req: {
-    accessToken: string;
     refreshToken: string;
   }): Promise<void> {
+    const api = await getApi();
     const reqPath = `api/v1/auth/logout`;
-    await kyInstance.post(reqPath, {
-      headers: getAuthHeaders(req.accessToken),
+    await api.post(reqPath, {
       json: {
         token: req.refreshToken
       }

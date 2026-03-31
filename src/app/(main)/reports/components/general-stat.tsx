@@ -15,14 +15,8 @@ type GeneralStatProps = {
 
 const GeneralStat = ({ timeRange }: GeneralStatProps) => {
 
-  const {
-    accessToken,
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })))
 
   const reportProgressQuery = useReportProgress({
-    accessToken: accessToken,
     period: timeRange,
   })
 

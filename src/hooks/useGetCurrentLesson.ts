@@ -6,7 +6,6 @@ import { useQuery } from "@tanstack/react-query";
 
 export const useGetCurrentLesson = (
   req: {
-    accessToken: string;
     lessonId: string;
 
   },
@@ -21,17 +20,15 @@ export const useGetCurrentLesson = (
 ) => {
   return useQuery({
     queryKey: ['current-lesson', req.lessonId],
-    enabled: Boolean(req.accessToken) && Boolean(req.lessonId),
+    enabled: Boolean(req.lessonId),
     refetchOnWindowFocus: false,
     queryFn: async () => {
       try {
         const res = await Promise.all([
           lessonApis.getLessonPlayBack({
-            accessToken: req.accessToken,
             lessonId: req.lessonId,
           }),
           lessonApis.getLessonTranscripts({
-            accessToken: req.accessToken,
             lessonId: req.lessonId,
           }),
         ]);

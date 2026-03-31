@@ -4,7 +4,6 @@ import { SortOrder } from "@/types/main-flow";
 import { useQuery } from "@tanstack/react-query"
 
 export const useGetCourseList = (req: {
-  accessToken: string;
   page?: number;
   limit?: number;
   title?: string;
@@ -14,7 +13,7 @@ export const useGetCourseList = (req: {
 }) => {
   return useQuery({
     queryKey: ['course-list', req.page, req.limit, req.title, req.category, req.level, req.sortOrder],
-    enabled: Boolean(req.accessToken) && Boolean(req.page || req.limit || req.title || req.category || req.level || req.sortOrder),
+    enabled: Boolean(req.page || req.limit || req.title || req.category || req.level || req.sortOrder),
     queryFn: async () => {
       try {
         const res = await courseApis.listCourse(req);

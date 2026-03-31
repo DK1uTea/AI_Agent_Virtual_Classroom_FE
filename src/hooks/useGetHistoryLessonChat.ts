@@ -5,7 +5,6 @@ import { useQuery } from "@tanstack/react-query";
 
 export const useGetHistoryLessonChat = (
   req: {
-    accessToken: string;
     lessonId: string;
   },
   onSuccessExtra?: (data: MessageType[]) => void,
@@ -13,12 +12,11 @@ export const useGetHistoryLessonChat = (
 ) => {
   return useQuery({
     queryKey: ['history-lesson-chat', req.lessonId],
-    enabled: Boolean(req.accessToken) && Boolean(req.lessonId),
+    enabled: Boolean(req.lessonId),
     refetchOnWindowFocus: false,
     queryFn: async () => {
       try {
         const res = await lessonApis.getHistoryLessonChat({
-          accessToken: req.accessToken,
           lessonId: req.lessonId,
         });
         console.log('history lesson chat res: ', res);

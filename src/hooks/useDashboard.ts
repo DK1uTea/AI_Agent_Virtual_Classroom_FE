@@ -7,19 +7,16 @@ import { get } from "http";
 import { toast } from "sonner";
 
 export const useGetDashboard = (
-  req: {
-    accessToken: string;
-  },
   onSuccessExtra?: (data: DashboardRes) => void,
   onErrorExtra?: (error: Error) => void
 ) => {
   return useQuery({
     queryKey: ['dashboard-data'],
-    enabled: !!req.accessToken,
+    enabled: true,
     refetchOnWindowFocus: false,
     queryFn: async () => {
       try {
-        const res = await dashboardAPIs.getDashboardData(req);
+        const res = await dashboardAPIs.getDashboardData();
         onSuccessExtra?.(res);
         return res;
       } catch (error) {
@@ -38,7 +35,6 @@ export const useGetDashboard = (
 
 export const useReportProgress = (
   req: {
-    accessToken: string;
     period?: string;
   },
   onSuccessExtra?: (data: ReportProgressRes) => void,
@@ -46,7 +42,7 @@ export const useReportProgress = (
 ) => {
   return useQuery({
     queryKey: ['dashboard-report-progress', req.period],
-    enabled: !!req.accessToken,
+    enabled: true,
     refetchOnWindowFocus: false,
     queryFn: async () => {
       try {
@@ -69,7 +65,6 @@ export const useReportProgress = (
 
 export const useGetReportOverview = (
   req: {
-    accessToken: string;
     period?: string;
   },
   onSuccessExtra?: (data: ReportOverviewRes) => void,
@@ -77,7 +72,7 @@ export const useGetReportOverview = (
 ) => {
   return useQuery({
     queryKey: ['dashboard-report-overview', req.period],
-    enabled: !!req.accessToken,
+    enabled: true,
     refetchOnWindowFocus: false,
     queryFn: async () => {
       try {
@@ -100,7 +95,6 @@ export const useGetReportOverview = (
 
 export const useGetReportActivity = (
   req: {
-    accessToken: string;
     page?: number;
     limit?: number;
   },
@@ -109,7 +103,7 @@ export const useGetReportActivity = (
 ) => {
   return useQuery({
     queryKey: ['dashboard-report-activity', req.page, req.limit],
-    enabled: !!req.accessToken,
+    enabled: true,
     refetchOnWindowFocus: false,
     queryFn: async () => {
       try {
@@ -131,17 +125,15 @@ export const useGetReportActivity = (
 }
 
 export const useGetReportCourse = (
-  req: {
-    accessToken: string;
-  },
   onSuccessExtra?: (data: ReportCourseRes) => void,
   onErrorExtra?: (error: Error) => void
 ) => {
   return useQuery({
     queryKey: ['dashboard-report-course'],
+    enabled: true,
     queryFn: async () => {
       try {
-        const res = await dashboardAPIs.getReportCourse(req);
+        const res = await dashboardAPIs.getReportCourse();
         onSuccessExtra?.(res);
         return res;
       } catch (error) {

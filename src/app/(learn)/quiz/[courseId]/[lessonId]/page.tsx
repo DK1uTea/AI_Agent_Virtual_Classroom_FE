@@ -33,11 +33,6 @@ type QuizPageProps = {
 const QuizPage = ({ params }: QuizPageProps) => {
   const { courseId, lessonId } = use(params);
 
-  const {
-    accessToken
-  } = useAuthStore(useShallow((state) => ({
-    accessToken: state.accessToken,
-  })));
 
   const {
     setCurrentLessonCompleted,
@@ -51,7 +46,6 @@ const QuizPage = ({ params }: QuizPageProps) => {
     data: currentCourseData,
     isLoading: isLoadingCourseDetail,
   } = useGetCourseDetail({
-    accessToken: accessToken,
     courseId: courseId,
   })
 
@@ -59,7 +53,6 @@ const QuizPage = ({ params }: QuizPageProps) => {
     data: currentLessonData,
     isLoading: isLoadingCurrentLesson,
   } = useGetCurrentLesson({
-    accessToken: accessToken,
     lessonId: lessonId,
   })
 
@@ -76,7 +69,6 @@ const QuizPage = ({ params }: QuizPageProps) => {
     isLoading: isLoadingQuizForLesson,
     refetch: refetchQuizForLesson,
   } = useGetQuizOfLesson({
-    accessToken: accessToken,
     lessonId: lessonId,
   });
 
@@ -162,7 +154,6 @@ const QuizPage = ({ params }: QuizPageProps) => {
 
   const handleSubmitQuiz = () => {
     submitQuizMutation.mutate({
-      accessToken: accessToken,
       lessonId: lessonId,
       answers: answers
     });
@@ -179,7 +170,6 @@ const QuizPage = ({ params }: QuizPageProps) => {
   useEffect(() => {
     if (isSubmitted && submitQuizMutation.data?.passed) {
       markLessonCompleteMutation.mutate({
-        accessToken: accessToken,
         lessonId: lessonId,
       });
     }

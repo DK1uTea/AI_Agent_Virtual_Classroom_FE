@@ -35,11 +35,6 @@ export const forcedSignOut = async () => {
   }
 }
 
-export const getAuthHeaders = (accessToken: string) => {
-  return {
-    'Authorization': `Bearer ${accessToken}`
-  };
-}
 
 export const decodeJwt = (token: string) => {
   try {
